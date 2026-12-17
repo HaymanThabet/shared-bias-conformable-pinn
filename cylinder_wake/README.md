@@ -1,26 +1,46 @@
 # Cylinder-wake benchmark
 
-This folder contains the two-dimensional observation-driven cylinder-wake implementation used in the manuscript.
-
-The script `cylinder_wake_q07.py` compares:
-
-- Standard PINN + Adam
-- R3-PINN + Adam
-- Shared-bias PINN + Adam–vCFGD
-
-Clean, limited-observation, and 1% noise regimes are evaluated under a common training and held-out testing protocol.
+This experiment compares three methods for reconstructing a two-dimensional
+cylinder wake at `q = 0.7`: a standard PINN trained with Adam, R3-PINN trained
+with Adam, and a shared-bias PINN trained with Adam–vCFGD. Each method uses
+the same observation and test sets within each case: clean data, fewer
+observations, or 1% noise.
 
 ## Data
 
-The benchmark uses the public `cylinder_nektar_wake.mat` CFD dataset associated with Raissi et al.
+The velocity and pressure data come from the
+[PINNs repository of Raissi et al.](https://github.com/maziarraissi/PINNs/blob/master/main/Data/cylinder_nektar_wake.mat).
+The dataset is not included in this release. On a normal run, the script looks
+for `cylinder_nektar_wake.mat` beside the Python file. If it is missing, the
+script tries to download it from the original repository.
 
-The script first looks for the dataset at:
-
-`cylinder_wake/cylinder_nektar_wake.mat`
-
-If the file is unavailable, the script attempts to download it automatically. It may also be downloaded manually and placed beside `cylinder_wake_q07.py`. The dataset is not redistributed in this repository.
+To download the data manually, follow the link above and choose **Download raw file**.
+Place the file beside the script or pass its location with `--data`.
 
 ## Run
 
+From the root of the repository, install the dependencies and run all nine
+comparisons:
+
 ```bash
-python cylinder_wake_q07.py
+python -m pip install -r requirements.txt
+python cylinder_wake/cylinder_wake_q07.py
+```
+
+To run only the shared-bias method with noisy observations:
+
+```bash
+python cylinder_wake/cylinder_wake_q07.py --method proposed --case noise1
+```
+
+For a short installation check, use an existing copy of the dataset. The
+check skips downloads and runs only a few training steps. Its output is not
+comparable to the results in the paper.
+
+```bash
+python cylinder_wake/cylinder_wake_q07.py --data "path/to/cylinder_nektar_wake.mat" --smoke-test --output-dir wake_check
+```
+
+The full run writes the comparison table to
+`cylinder_wake/Benchmark6_CylinderWake_Q07_FINAL_ALL_REGIMES_RESULTS/` and
+the clean-case figures to `cylinder_wake/Figs/`. Use `--help` for other options.
