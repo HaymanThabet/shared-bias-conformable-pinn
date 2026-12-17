@@ -1,10 +1,13 @@
-# Shared-Bias PINN with Conformable-Gradient Training
+# Shared-bias physics-informed neural network with conformable gradient training for time-conformable differential equations
 
-This repository contains the Python implementations used in the manuscript:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25314209.svg)](https://doi.org/10.5281/zenodo.25314209)
 
-**“Shared-Bias Physics-Informed Neural Network with Conformable Gradient Training for Time-Conformable Differential Equations.”**
+This repository contains the Python source code for reproducing the numerical experiments reported in the following article:
 
-The repository includes the main forward benchmarks, component analysis, statistical robustness experiments, sensitivity analysis, inverse identification, adaptive-sampling comparison, and the observation-driven cylinder-wake benchmark.
+**Hayman Thabet.** *Applied Soft Computing*, 206 (2027), 116902.  
+https://doi.org/10.1016/j.asoc.2026.116902
+
+The code covers forward problems, ablation studies, robustness and sensitivity analyses, inverse parameter identification, adaptive sampling, and the two-dimensional cylinder-wake benchmark.
 
 ## Main experiments
 
